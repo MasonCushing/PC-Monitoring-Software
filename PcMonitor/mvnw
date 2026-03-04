@@ -1,0 +1,26 @@
+#!/bin/sh
+# Maven Wrapper for Unix-like systems
+
+MAVEN_VERSION="3.9.6"
+MAVEN_HOME="$HOME/.m2/wrapper"
+MAVEN_URL="https://archive.apache.org/dist/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.tar.gz"
+
+if [ ! -d "$MAVEN_HOME" ]; then
+    echo "Downloading Maven $MAVEN_VERSION..."
+    mkdir -p "$MAVEN_HOME"
+    
+    cd /tmp
+    curl -O "$MAVEN_URL"
+    tar -xzf "apache-maven-3.9.6-bin.tar.gz"
+    mv "apache-maven-3.9.6"/* "$MAVEN_HOME/"
+    rm -rf "apache-maven-3.9.6" "apache-maven-3.9.6-bin.tar.gz"
+fi
+
+MAVEN_BIN="$MAVEN_HOME/bin/mvn"
+
+if [ ! -f "$MAVEN_BIN" ]; then
+    echo "Maven installation failed. Please install Maven manually from https://maven.apache.org/"
+    exit 1
+fi
+
+"$MAVEN_BIN" "$@"

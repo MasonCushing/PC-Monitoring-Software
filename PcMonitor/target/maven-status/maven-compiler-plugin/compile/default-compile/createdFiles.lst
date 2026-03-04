@@ -1,0 +1,4 @@
+com\pcmonitor\PCMonitorApp.class
+com\pcmonitor\model\SystemInfo.class
+module-info.class
+com\pcmonitor\ui\UIController.class
